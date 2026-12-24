@@ -6,7 +6,7 @@ assessment). The overview answers three morning questions in order (network heal
 vs last week, demand vs unused capacity), then drills down to a per-station view. See [NOTES.md](./NOTES.md) for the design reasoning, data-cleaning rules,
 and AI-use statement.
 
-**Live demo:** https://gridpulse-dashboard.vercel.app
+**Live demo:** https://gridpulse-dashboard-kohl.vercel.app
 
 ![GridPulse overview](docs/screenshot.png)
 
