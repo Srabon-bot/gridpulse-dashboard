@@ -6,23 +6,23 @@
  * Status carries icon + label everywhere — never colour alone.
  */
 :root {
-  --paper: #f6f4ee;
+  --paper: #eef1ec;
   --surface: #ffffff;
-  --surface-2: #fbfaf5;
+  --surface-2: #f6f8f4;
   --ink: #132019;
   --ink-soft: #4d5c54;
-  --ink-faint: #85938a;
-  --line: #e3ddcf;
-  --line-strong: #c9c1ac;
+  --ink-faint: #7c8a81;
+  --line: #d9ded0;
+  --line-strong: #aeb9a5;
   --accent: #0c7a5c;
   --accent-bright: #0e9a73;
   --accent-deep: #07392c;
   --accent-tint: #e3f0e9;
   --crit: #c81e1e;
   --crit-tint: #fbe9e7;
-  --high: #d9540d;
+  --high: #b54708;
   --high-tint: #fbeedd;
-  --med: #b45309;
+  --med: #97590a;
   --med-tint: #f7efda;
   --low: #5b6b82;
   --low-tint: #e9edf2;

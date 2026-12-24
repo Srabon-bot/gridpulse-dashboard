@@ -7,7 +7,7 @@ import {
 } from "@/lib/filters";
 import { formatDayKey, formatDayMonth, formatNumber } from "@/lib/format";
 import { healthSummary, stationAttention } from "@/lib/metrics/health";
-import { comparePeriods, dailyComparison, dailySeries, scopedSessions } from "@/lib/metrics/business";
+import { comparePeriods, dailyComparison, dailySeries, previousRange, scopedSessions } from "@/lib/metrics/business";
 import { demandHeatmap } from "@/lib/metrics/demand";
 import { idleChargers, networkUtilisation, stationUtilisation } from "@/lib/metrics/capacity";
 import { HealthSection } from "@/components/overview/HealthSection";
@@ -45,6 +45,23 @@ export default async function OverviewPage({
   const sessionCount = scopedSessions(data, filters).length;
   const queryString = filtersToSearchParams(filters, bounds).toString();
 
+  const prev = previousRange(filters);
+  const prevLabel = `${formatDayMonth(dhakaDayStartMs(prev.from))} – ${formatDayKey(prev.to)}`;
+  const inScopeIds = new Set(
+    data.stations
+      .filter((s) => filters.areas.length === 0 || filters.areas.includes(s.area))
+      .map((s) => s.stationId),
+  );
+  const chargersInScope = data.chargers.filter((c) => inScopeIds.has(c.stationId)).length;
+  const codeCounts = new Map<string, number>();
+  for (const a of attention) {
+    for (const f of a.openFaults) codeCounts.set(f.code, (codeCounts.get(f.code) ?? 0) + 1);
+  }
+  const topFaultCodes = [...codeCounts]
+    .map(([code, count]) => ({ code, count }))
+    .sort((x, y) => y.count - x.count)
+    .slice(0, 3);
+
   const ticketsByFault: Record<string, DrawerTicket | undefined> = {};
   for (const ticket of data.tickets) {
     ticketsByFault[ticket.faultId] ??= { technician: ticket.technician, status: ticket.status };
@@ -65,6 +82,9 @@ export default async function OverviewPage({
         attention={attention}
         queryString={queryString}
         ticketsByFault={ticketsByFault}
+        chargersInScope={chargersInScope}
+        topFaultCodes={topFaultCodes}
+        asOfLabel={formatDayKey(bounds.maxDay)}
       />
 
       <BusinessSection
@@ -72,6 +92,7 @@ export default async function OverviewPage({
         daily={daily}
         chartPoints={chartPoints}
         hasPrevious={comparison.previous.sessions > 0}
+        prevLabel={prevLabel}
         resetHref="/"
       />
 

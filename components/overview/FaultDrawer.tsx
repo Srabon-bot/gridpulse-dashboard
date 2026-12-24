@@ -69,7 +69,7 @@ export function FaultDrawer({
         >
           <div className="flex items-start gap-3 border-b border-line px-5 py-4">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-ink-faint uppercase">
+              <p className="text-xs font-semibold text-ink-faint">
                 {area} · {stationId}
               </p>
               <Dialog.Title className="mt-0.5 truncate font-display text-lg font-semibold">

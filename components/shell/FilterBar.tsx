@@ -83,7 +83,7 @@ export function FilterBar({ bounds }: { bounds: FilterBounds }) {
   return (
     <div className="border-t border-line bg-surface-2" aria-busy={isPending}>
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
-        <span className="text-[11px] font-semibold tracking-[0.14em] text-ink-faint uppercase">
+        <span className="text-xs font-semibold text-ink-faint">
           Range
         </span>
         <div className="flex items-center rounded-lg border border-line bg-surface p-0.5" role="group" aria-label="Date range presets">
@@ -150,7 +150,7 @@ export function FilterBar({ bounds }: { bounds: FilterBounds }) {
               sideOffset={6}
               className="z-50 w-56 rounded-xl border border-line bg-surface p-1.5 shadow-lg shadow-black/5"
             >
-              <p className="px-2 pt-1.5 pb-1 text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">
+              <p className="px-2 pt-1.5 pb-1 text-xs font-semibold text-ink-faint">
                 Areas — empty means all
               </p>
               <div role="group" aria-label="Areas">

@@ -23,13 +23,20 @@ export function HealthSection({
   attention,
   queryString,
   ticketsByFault,
+  chargersInScope,
+  topFaultCodes,
+  asOfLabel,
 }: {
   summary: HealthSummary;
   attention: StationAttention[];
   queryString: string;
   ticketsByFault: Record<string, DrawerTicket | undefined>;
+  chargersInScope: number;
+  topFaultCodes: { code: string; count: number }[];
+  asOfLabel: string;
 }) {
   const total = summary.stationsInScope;
+  const healthyStations = total - summary.stationsNeedingAttention;
   const intro =
     attention.length === 0 ? (
       <>
@@ -56,6 +63,23 @@ export function HealthSection({
         intro={intro}
       />
 
+      <p
+        className="mb-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-ink-soft tnum"
+        aria-label="Fleet census"
+      >
+        <span>
+          <strong className="font-semibold text-ink">{healthyStations}</strong> of {total} stations
+          fully healthy
+        </span>
+        <span>
+          <strong className="font-semibold text-ink">{summary.chargersDown}</strong> of{" "}
+          {chargersInScope} chargers faulted
+        </span>
+        <span>
+          fault state as of <strong className="font-semibold text-ink">{asOfLabel}</strong>
+        </span>
+      </p>
+
       {attention.length === 0 ? (
         <div className="flex items-center gap-4 rounded-2xl border border-line bg-accent-tint/60 px-5 py-5">
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-white">
@@ -79,7 +103,7 @@ export function HealthSection({
           <div>
             <table className="w-full text-left">
               <thead className="sticky top-0 bg-surface-2">
-                <tr className="border-b border-line text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">
+                <tr className="border-b border-line text-xs font-semibold text-ink-faint">
                   <th scope="col" className="px-4 py-2.5 font-semibold">Station</th>
                   <th scope="col" className="hidden px-4 py-2.5 font-semibold sm:table-cell">Worst fault</th>
                   <th scope="col" className="px-4 py-2.5 font-semibold">Open faults</th>
@@ -149,6 +173,12 @@ export function HealthSection({
               <>
                 {" "}Showing the 10 worst — {attention.length - 10} more stations have
                 lower-severity open faults.
+              </>
+            )}
+            {topFaultCodes.length > 0 && (
+              <>
+                {" "}Most common open faults:{" "}
+                {topFaultCodes.map((c) => `${c.code} (${c.count})`).join(" · ")}.
               </>
             )}
           </p>

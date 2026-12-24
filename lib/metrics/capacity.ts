@@ -7,6 +7,9 @@ export interface StationUtilisation {
   station: Station;
   chargerCount: number;
   sessions: number;
+  energyKwh: number;
+  /** Energy throughput per charger per day — the metric operators benchmark for expansion. */
+  kwhPerPortDay: number;
   usedMinutes: number;
   availableMinutes: number;
   /** used / available, 0..1 (can exceed 1 only if sessions overlap — they don't here). */
@@ -23,11 +26,12 @@ export function stationUtilisation(data: NormalizedData, filters: Filters): Stat
   const chargersByStation = new Map<string, number>();
   for (const c of data.chargers) chargersByStation.set(c.stationId, (chargersByStation.get(c.stationId) ?? 0) + 1);
 
-  const used = new Map<string, { minutes: number; sessions: number }>();
+  const used = new Map<string, { minutes: number; sessions: number; energyKwh: number }>();
   for (const s of sessionsInScope(data, filters)) {
-    const entry = used.get(s.stationId) ?? { minutes: 0, sessions: 0 };
+    const entry = used.get(s.stationId) ?? { minutes: 0, sessions: 0, energyKwh: 0 };
     entry.minutes += s.durationMinutes;
     entry.sessions += 1;
+    entry.energyKwh += s.energyKwh;
     used.set(s.stationId, entry);
   }
 
@@ -35,11 +39,13 @@ export function stationUtilisation(data: NormalizedData, filters: Filters): Stat
     .map((station) => {
       const chargerCount = chargersByStation.get(station.stationId) ?? 0;
       const availableMinutes = chargerCount * days * 24 * 60;
-      const entry = used.get(station.stationId) ?? { minutes: 0, sessions: 0 };
+      const entry = used.get(station.stationId) ?? { minutes: 0, sessions: 0, energyKwh: 0 };
       return {
         station,
         chargerCount,
         sessions: entry.sessions,
+        energyKwh: entry.energyKwh,
+        kwhPerPortDay: chargerCount > 0 && days > 0 ? entry.energyKwh / (chargerCount * days) : 0,
         usedMinutes: entry.minutes,
         availableMinutes,
         utilisation: availableMinutes > 0 ? entry.minutes / availableMinutes : 0,

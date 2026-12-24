@@ -11,6 +11,7 @@ function MetricTile({
   value,
   fullValue,
   delta,
+  prevLabel,
   sparkValues,
   sparkLabel,
 }: {
@@ -18,19 +19,21 @@ function MetricTile({
   value: string;
   fullValue?: string;
   delta: number | null;
+  prevLabel: string;
   sparkValues: number[];
   sparkLabel: string;
 }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
-      <p className="text-[11px] font-semibold tracking-[0.14em] text-ink-faint uppercase">{label}</p>
+    <div className="bg-surface p-5">
+      <p className="text-xs font-semibold text-ink-faint">{label}</p>
       <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="font-display text-[30px] leading-none font-semibold tracking-tight tnum" title={fullValue}>
           {value}
         </span>
         <Delta ratio={delta} />
       </div>
-      <Sparkline values={sparkValues} label={sparkLabel} className="mt-3 h-9 w-full" />
+      <p className="mt-1 text-[11px] text-ink-faint">vs {prevLabel}</p>
+      <Sparkline values={sparkValues} label={sparkLabel} className="mt-2 h-9 w-full" />
     </div>
   );
 }
@@ -40,12 +43,14 @@ export function BusinessSection({
   daily,
   chartPoints,
   hasPrevious,
+  prevLabel,
   resetHref,
 }: {
   comparison: PeriodComparison;
   daily: DayPoint[];
   chartPoints: React.ComponentProps<typeof WeekCompareChart>["points"];
   hasPrevious: boolean;
+  prevLabel: string;
   resetHref: string;
 }) {
   const { current, delta } = comparison;
@@ -71,12 +76,13 @@ export function BusinessSection({
         Key figures versus previous period
       </h3>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
         <MetricTile
           label="Revenue"
           value={formatBdtCompact(current.revenueBdt)}
           fullValue={formatBdt(current.revenueBdt)}
           delta={delta.revenueBdt}
+          prevLabel={prevLabel}
           sparkValues={revenues}
           sparkLabel="Daily revenue trend"
         />
@@ -84,6 +90,7 @@ export function BusinessSection({
           label="Charging sessions"
           value={formatNumber(current.sessions)}
           delta={delta.sessions}
+          prevLabel={prevLabel}
           sparkValues={sessions}
           sparkLabel="Daily sessions trend"
         />
@@ -92,6 +99,7 @@ export function BusinessSection({
           value={`${formatKwhCompact(current.energyKwh)} kWh`}
           fullValue={`${formatNumber(current.energyKwh)} kWh`}
           delta={delta.energyKwh}
+          prevLabel={prevLabel}
           sparkValues={energy}
           sparkLabel="Daily energy trend"
         />
@@ -99,6 +107,7 @@ export function BusinessSection({
           label="Avg revenue / session"
           value={formatBdt(current.avgRevenuePerSession)}
           delta={delta.avgRevenuePerSession}
+          prevLabel={prevLabel}
           sparkValues={avgPerDay}
           sparkLabel="Daily average revenue per session trend"
         />
@@ -116,7 +125,7 @@ export function BusinessSection({
             actionHref={resetHref}
           />
         ) : (
-          <WeekCompareChart points={chartPoints} hasPrevious={hasPrevious} />
+          <WeekCompareChart points={chartPoints} hasPrevious={hasPrevious} previousLabel={prevLabel} />
         )}
       </div>
     </section>

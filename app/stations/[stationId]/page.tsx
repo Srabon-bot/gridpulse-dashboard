@@ -126,7 +126,7 @@ export default async function StationPage({
       <dl className="grid grid-cols-2 divide-line rounded-2xl border border-line bg-surface max-md:gap-px md:grid-cols-4 md:divide-x">
         {kpis.map((kpi) => (
           <div key={kpi.label} className="px-5 py-4">
-            <dt className="text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">{kpi.label}</dt>
+            <dt className="text-xs font-semibold text-ink-faint">{kpi.label}</dt>
             <dd className="mt-1.5 font-display text-2xl font-semibold tracking-tight tnum" title={kpi.title}>
               {kpi.value}
             </dd>
@@ -259,7 +259,7 @@ export default async function StationPage({
             <p className="mt-3 text-xs text-ink-faint">
               Plus {faults.length - openFaults.length} resolved fault
               {faults.length - openFaults.length === 1 ? "" : "s"} in this export — resolved
-              items are omitted to keep the work list actionable.
+              items are omitted so the list shows open work only.
             </p>
           )}
         </section>
@@ -282,7 +282,7 @@ export default async function StationPage({
           <div className="overflow-x-auto px-2 pb-3">
             <table className="w-full min-w-[640px] text-left">
               <thead>
-                <tr className="border-y border-line bg-surface-2 text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">
+                <tr className="border-y border-line bg-surface-2 text-xs font-semibold text-ink-faint">
                   <th scope="col" className="px-3 py-2 font-semibold">Started (Dhaka)</th>
                   <th scope="col" className="px-3 py-2 font-semibold">Charger</th>
                   <th scope="col" className="px-3 py-2 text-right font-semibold">Energy</th>

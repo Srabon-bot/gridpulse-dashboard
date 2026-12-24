@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <span className="block font-display text-[19px] font-bold tracking-tight">
                   GridPulse
                 </span>
-                <span className="mt-1 block text-[11px] font-medium tracking-[0.14em] text-ink-faint uppercase">
+                <span className="mt-1 block text-xs font-medium text-ink-faint">
                   Dhaka charging network · Operations
                 </span>
               </span>
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="font-mono text-xs text-ink-soft tnum">
                 {formatDayKey(bounds.minDay)} – {formatDayKey(bounds.maxDay)}
               </p>
-              <p className="mt-0.5 text-[11px] tracking-[0.12em] text-ink-faint uppercase">
+              <p className="mt-0.5 text-xs text-ink-faint">
                 40 stations · 172 chargers · BDT · Asia/Dhaka
               </p>
             </div>

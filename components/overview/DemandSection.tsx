@@ -1,12 +1,12 @@
-import { Fragment } from "react";
 import Link from "next/link";
 import { BatteryCharging } from "lucide-react";
 import type { IdleCharger, StationUtilisation } from "@/lib/metrics/capacity";
-import type { DemandHeatmap } from "@/lib/metrics/demand";
+import type { DemandHeatmap as DemandHeatmapData } from "@/lib/metrics/demand";
 import { WEEKDAYS } from "@/lib/metrics/demand";
 import { formatNumber } from "@/lib/format";
 import { SectionHeading } from "@/components/primitives/SectionHeading";
 import { EmptyState } from "@/components/primitives/EmptyState";
+import { DemandHeatmap } from "./DemandHeatmap";
 import { cn } from "@/lib/utils";
 
 function utilBarClass(utilisation: number): string {
@@ -37,8 +37,11 @@ function UtilRow({ row, queryString }: { row: StationUtilisation; queryString: s
         />
       </div>
       <span className="w-14 shrink-0 text-right font-mono text-xs font-semibold tnum">{pct}%</span>
-      <span className="hidden w-20 shrink-0 text-right font-mono text-xs text-ink-faint tnum xl:block">
-        {formatNumber(row.sessions)} sess.
+      <span
+        className="hidden w-24 shrink-0 text-right font-mono text-xs text-ink-faint tnum xl:block"
+        title="kWh delivered per charger per day in the selected range"
+      >
+        {Math.round(row.kwhPerPortDay)} kWh/p/d
       </span>
     </li>
   );
@@ -53,7 +56,7 @@ export function DemandSection({
   queryString,
   resetHref,
 }: {
-  heatmap: DemandHeatmap;
+  heatmap: DemandHeatmapData;
   networkUtilisation: number;
   topStations: StationUtilisation[];
   quietStations: StationUtilisation[];
@@ -103,65 +106,7 @@ export function DemandSection({
               actionHref={resetHref}
             />
           ) : (
-            <>
-              <div className="overflow-x-auto pb-1">
-                <div className="min-w-[620px]">
-                  <div
-                    className="grid items-center gap-[3px]"
-                    style={{ gridTemplateColumns: "2.25rem repeat(24, minmax(0, 1fr))" }}
-                    role="img"
-                    aria-label={`Heatmap of session starts by weekday and hour. Busiest cell: ${peakText} with ${peak ? formatNumber(peak.sessions) : 0} starts.`}
-                  >
-                    <span />
-                    {Array.from({ length: 24 }, (_, h) => (
-                      <span key={h} className="text-center font-mono text-[9px] text-ink-faint tnum">
-                        {h % 3 === 0 || h === 23 ? h : ""}
-                      </span>
-                    ))}
-                    {cells.map((row, weekday) => (
-                      <Fragment key={weekday}>
-                        <span
-                          key={`label-${weekday}`}
-                          className="pr-1 text-right text-[11px] font-semibold text-ink-soft"
-                        >
-                          {WEEKDAYS[weekday]}
-                        </span>
-                        {row.map((cell, hour) => {
-                          const ratio = maxSessions ? cell.sessions / maxSessions : 0;
-                          const alpha = cell.sessions === 0 ? 0 : 0.08 + 0.92 * Math.pow(ratio, 0.65);
-                          return (
-                            <span
-                              key={`${weekday}-${hour}`}
-                              title={`${WEEKDAYS[weekday]} ${String(hour).padStart(2, "0")}:00 — ${formatNumber(cell.sessions)} sessions, ${formatNumber(cell.energyKwh)} kWh`}
-                              className={cn(
-                                "grid h-7 place-items-center rounded-[4px] font-mono text-[9px] tnum transition-transform hover:scale-110",
-                                ratio >= 0.5 ? "font-semibold text-white" : "text-transparent",
-                              )}
-                              style={{ backgroundColor: `rgba(12, 122, 92, ${alpha})` }}
-                            >
-                              {ratio >= 0.5 ? cell.sessions : "·"}
-                            </span>
-                          );
-                        })}
-                      </Fragment>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <div className="mt-3 flex items-center gap-2 text-[11px] text-ink-faint">
-                <span>Fewer starts</span>
-                <span
-                  className="h-2 w-28 rounded-full"
-                  style={{
-                    background:
-                      "linear-gradient(to right, rgba(12,122,92,0.08), rgba(12,122,92,0.45), rgba(12,122,92,1))",
-                  }}
-                  aria-hidden="true"
-                />
-                <span>More starts</span>
-                <span className="ml-auto font-mono tnum">busiest cell: {formatNumber(maxSessions)}</span>
-              </div>
-            </>
+            <DemandHeatmap cells={cells} weekdayLabels={[...WEEKDAYS]} />
           )}
         </div>
 
@@ -174,7 +119,7 @@ export function DemandSection({
             </span>
           </div>
 
-          <h5 className="mb-2 text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">
+          <h5 className="mb-2 text-xs font-semibold text-ink-faint">
             Hardest working
           </h5>
           <ul className="space-y-2.5">
@@ -185,14 +130,14 @@ export function DemandSection({
 
           {quietStations.length > 0 && (
             <>
-          <h5 className="mt-5 mb-2 text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">
-            Quietest — capacity going unused
-          </h5>
-          <ul className="space-y-2.5">
-            {quietStations.map((row) => (
-              <UtilRow key={row.station.stationId} row={row} queryString={queryString} />
-            ))}
-          </ul>
+              <h5 className="mt-5 mb-2 text-xs font-semibold text-ink-faint">
+                Quietest — capacity going unused
+              </h5>
+              <ul className="space-y-2.5">
+                {quietStations.map((row) => (
+                  <UtilRow key={row.station.stationId} row={row} queryString={queryString} />
+                ))}
+              </ul>
             </>
           )}
 

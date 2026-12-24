@@ -63,9 +63,11 @@ function ChartTooltip({
 export function WeekCompareChart({
   points,
   hasPrevious,
+  previousLabel,
 }: {
   points: DailyComparisonPoint[];
   hasPrevious: boolean;
+  previousLabel?: string;
 }) {
   const [metric, setMetric] = useState<Metric>("revenueBdt");
   const config = METRICS.find((m) => m.value === metric)!;
@@ -94,7 +96,8 @@ export function WeekCompareChart({
             <span className="h-0.5 w-5 rounded bg-accent" /> This period
           </li>
           <li className="flex items-center gap-1.5">
-            <span className="h-0 w-5 border-t-2 border-dashed border-ink-faint" /> Previous period
+            <span className="h-0 w-5 border-t-2 border-dashed border-ink-faint" />
+            {previousLabel ? `Previous (${previousLabel})` : "Previous period"}
           </li>
         </ul>
       </div>
