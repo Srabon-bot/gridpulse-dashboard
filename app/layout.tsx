@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Zap } from "lucide-react";
 import { loadData } from "@/lib/data/raw";
-import { dhakaDayKey } from "@/lib/dates";
 import { formatDayKey } from "@/lib/format";
+import { boundsFromData } from "@/lib/filters";
 import { FilterBar } from "@/components/shell/FilterBar";
 import "./globals.css";
 
@@ -24,12 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const data = loadData();
-  const bounds = {
-    minDay: dhakaDayKey(data.periodStartMs),
-    maxDay: dhakaDayKey(data.periodEndMs),
-    areas: [...new Set(data.stations.map((s) => s.area))].sort(),
-  };
+  const bounds = boundsFromData(loadData());
 
   return (
     <html lang="en" className={`${inter.variable} ${display.variable} ${mono.variable}`}>

@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatBdtCompact, formatNumber } from "@/lib/format";
+import { formatBdtCompact, formatKwhCompact, formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export interface TrendPoint {
@@ -22,10 +22,15 @@ export interface TrendPoint {
 
 type Metric = "energyKwh" | "sessions" | "revenueBdt";
 
-const METRICS: { value: Metric; label: string; format: (v: number) => string }[] = [
-  { value: "energyKwh", label: "Energy", format: (v) => `${formatNumber(v)} kWh` },
-  { value: "sessions", label: "Sessions", format: (v) => formatNumber(v) },
-  { value: "revenueBdt", label: "Revenue", format: (v) => formatBdtCompact(v) },
+const METRICS: {
+  value: Metric;
+  label: string;
+  format: (v: number) => string;
+  axisFormat: (v: number) => string;
+}[] = [
+  { value: "energyKwh", label: "Energy", format: (v) => `${formatNumber(v)} kWh`, axisFormat: (v) => formatKwhCompact(v) },
+  { value: "sessions", label: "Sessions", format: (v) => formatNumber(v), axisFormat: (v) => formatNumber(v) },
+  { value: "revenueBdt", label: "Revenue", format: (v) => formatBdtCompact(v), axisFormat: (v) => formatBdtCompact(v) },
 ];
 
 interface TipPayloadItem {
@@ -93,14 +98,14 @@ export function TrendChart({ points }: { points: TrendPoint[] }) {
             tick={{ fontSize: 11, fill: "var(--ink-faint)", fontFamily: "ui-monospace, monospace" }}
             tickLine={false}
             axisLine={{ stroke: "var(--line)" }}
-            interval="preserveStartEnd"
+            minTickGap={40}
           />
           <YAxis
             width={52}
             tick={{ fontSize: 11, fill: "var(--ink-faint)", fontFamily: "ui-monospace, monospace" }}
             tickLine={false}
             axisLine={false}
-            tickFormatter={(v: number) => config.format(v)}
+            tickFormatter={(v: number) => config.axisFormat(v)}
           />
           <Tooltip content={<TrendTooltip format={config.format} />} cursor={{ stroke: "var(--line-strong)", strokeDasharray: "3 3" }} />
           <Area

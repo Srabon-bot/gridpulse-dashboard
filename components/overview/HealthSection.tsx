@@ -76,7 +76,7 @@ export function HealthSection({
           <h3 id="health-heading" className="sr-only">
             Stations needing attention, worst first
           </h3>
-          <div className="slim-scroll max-h-[460px] overflow-y-auto">
+          <div>
             <table className="w-full text-left">
               <thead className="sticky top-0 bg-surface-2">
                 <tr className="border-b border-line text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">
@@ -89,7 +89,7 @@ export function HealthSection({
                 </tr>
               </thead>
               <tbody>
-                {attention.map((a) => {
+                {attention.slice(0, 10).map((a) => {
                   const href = `/stations/${a.station.stationId}${queryString ? `?${queryString}` : ""}`;
                   return (
                     <tr key={a.station.stationId} className="border-b border-line/70 transition-colors last:border-0 hover:bg-surface-2">
@@ -145,6 +145,12 @@ export function HealthSection({
           <p className="border-t border-line bg-surface-2 px-4 py-2.5 text-xs text-ink-faint">
             Open faults as of {formatNumber(summary.stationsInScope)} stations in scope — current
             state, independent of the date range above. “Unassigned” means no technician ticket exists.
+            {attention.length > 10 && (
+              <>
+                {" "}Showing the 10 worst — {attention.length - 10} more stations have
+                lower-severity open faults.
+              </>
+            )}
           </p>
         </div>
       )}

@@ -107,7 +107,7 @@ export function WeekCompareChart({
             tick={{ fontSize: 11, fill: "var(--ink-faint)", fontFamily: "ui-monospace, monospace" }}
             tickLine={false}
             axisLine={{ stroke: "var(--line)" }}
-            interval="preserveStartEnd"
+            minTickGap={48}
           />
           <YAxis
             width={56}

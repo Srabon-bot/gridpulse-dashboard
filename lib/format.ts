@@ -1,10 +1,6 @@
 /** Display formatting. Money is BDT; compact form for KPI tiles, full in tables. */
 
-const bdtFull = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "BDT",
-  maximumFractionDigits: 0,
-});
+const integerFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
 const numberFmt = new Intl.NumberFormat("en-US");
 
@@ -28,9 +24,10 @@ const timeFmt = new Intl.DateTimeFormat("en-GB", {
   hour12: false,
 });
 
-/** ৳4,884,231 — for tables and detail rows. */
+/** ৳4,884,231 — for tables and detail rows. Manual prefix: Intl's BDT
+ *  output uses a non-breaking space, which defeats a naive replace. */
 export function formatBdt(value: number): string {
-  return bdtFull.format(value).replace("BDT ", "৳");
+  return `৳${integerFmt.format(value)}`;
 }
 
 /** ৳4.88M / ৳950k — for KPI tiles. */

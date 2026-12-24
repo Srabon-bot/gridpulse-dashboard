@@ -211,13 +211,13 @@ export default async function StationPage({
               {openFaults.length} open · {faults.length} total
             </span>
           </div>
-          {faults.length === 0 ? (
+          {openFaults.length === 0 ? (
             <p className="flex items-center gap-2 rounded-xl bg-accent-tint/70 px-4 py-3.5 text-sm font-medium text-accent-deep">
               <CircleCheck className="size-5" aria-hidden="true" /> No faults reported for this station.
             </p>
           ) : (
-            <ul className="slim-scroll max-h-[380px] space-y-2.5 overflow-y-auto pr-1">
-              {faults.map((fault) => {
+            <ul className="space-y-2.5">
+              {openFaults.map((fault) => {
                 const ticket = ticketForFault(data, fault.faultId);
                 const isOpen = fault.resolvedAtMs === null;
                 const ageDays = Math.floor((data.periodEndMs - fault.reportedAtMs) / DAY_MS);
@@ -254,6 +254,13 @@ export default async function StationPage({
                 );
               })}
             </ul>
+          )}
+          {faults.length > openFaults.length && (
+            <p className="mt-3 text-xs text-ink-faint">
+              Plus {faults.length - openFaults.length} resolved fault
+              {faults.length - openFaults.length === 1 ? "" : "s"} in this export — resolved
+              items are omitted to keep the work list actionable.
+            </p>
           )}
         </section>
       </div>
