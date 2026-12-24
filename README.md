@@ -1,10 +1,9 @@
-# GridPulse — EV Charging Network Operations Dashboard
+# GridPulse: EV charging network operations dashboard
 
 An operations dashboard over 30 days of raw GridPulse data: 40 stations, 172 chargers and
 16,500+ charging sessions across Dhaka (fictional company, built for the ASR Tech frontend
-assessment). The overview answers three morning questions in order — *is the network healthy,
-how is business vs last week, where is demand vs unused capacity* — and drills down to a
-per-station view. See [NOTES.md](./NOTES.md) for the design reasoning, data-cleaning rules,
+assessment). The overview answers three morning questions in order (network health, business
+vs last week, demand vs unused capacity), then drills down to a per-station view. See [NOTES.md](./NOTES.md) for the design reasoning, data-cleaning rules,
 and AI-use statement.
 
 **Live demo:** https://gridpulse-dashboard.vercel.app
@@ -28,15 +27,15 @@ npm run lint
 
 ## Structure
 
-- `app/` — routes: `/` overview, `/stations/[stationId]` detail, plus `loading`/`error`/
-  `not-found` states. Pages are Server Components; the filter bar and charts are the only
-  client islands.
-- `lib/data/` — raw-loader + `normalize()` (the one place messy records are handled, with a
-  data-quality report) and domain types.
-- `lib/metrics/` — pure selectors (health, business comparison, demand heatmap, capacity,
+- `app/`: routes `/` (overview) and `/stations/[stationId]` (detail), plus
+  `loading`/`error`/`not-found` states. Pages are Server Components; the filter bar and
+  charts are the only client islands.
+- `lib/data/`: raw loader plus `normalize()` (the one place messy records are handled, with
+  a data-quality report) and domain types.
+- `lib/metrics/`: pure selectors (health, business comparison, demand heatmap, capacity,
   station detail). Widgets receive typed props; no component filters data itself.
-- `lib/filters.ts` — the URL filter schema (`?from&to&area=`) shared by server and client.
-- `components/` — `shell/` (masthead + filter bar), `overview/`, `station/`, `primitives/`.
+- `lib/filters.ts`: the URL filter schema (`?from&to&area=`) shared by server and client.
+- `components/`: `shell/` (masthead + filter bar), `overview/`, `station/`, `primitives/`.
 
 ## Decisions in brief
 
