@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as Popover from "@radix-ui/react-popover";
 import { Check, ChevronDown, X } from "lucide-react";
@@ -36,15 +36,20 @@ export function FilterBar({ bounds }: { bounds: FilterBounds }) {
     [searchParams, bounds],
   );
 
-  // Local copies for the date inputs, resynced when the URL changes
-  // underneath us (back button, station link) unless the user is typing.
+  // Local copies for the date inputs (controlled inputs need local state
+  // while the native picker edits them), resynced during render when the
+  // URL changes underneath us — back button, station link — unless the
+  // user is currently editing that input.
   const [fromValue, setFromValue] = useState(filters.from);
   const [toValue, setToValue] = useState(filters.to);
-  useEffect(() => {
+  const [prevRangeKey, setPrevRangeKey] = useState(`${filters.from}|${filters.to}`);
+  const rangeKey = `${filters.from}|${filters.to}`;
+  if (rangeKey !== prevRangeKey) {
+    setPrevRangeKey(rangeKey);
     const active = document.activeElement?.id;
     if (active !== "filter-from") setFromValue(filters.from);
     if (active !== "filter-to") setToValue(filters.to);
-  }, [filters.from, filters.to]);
+  }
 
   const queryString = filtersToSearchParams(filters, bounds).toString();
   const isModified = queryString !== "";
