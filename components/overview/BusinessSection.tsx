@@ -58,20 +58,15 @@ export function BusinessSection({
   const sessions = daily.map((d) => d.sessions);
   const energy = daily.map((d) => d.energyKwh);
   const avgPerDay = daily.map((d) => (d.sessions ? d.revenueBdt / d.sessions : 0));
+  const revenueDelta = delta.revenueBdt;
+  const headline =
+    revenueDelta === null
+      ? "This week in numbers"
+      : `Revenue ${revenueDelta >= 0 ? "up" : "down"} ${Math.abs(revenueDelta * 100).toFixed(1)}% on last week`;
 
   return (
     <section aria-labelledby="business-heading">
-      <SectionHeading
-        index="02"
-        eyebrow="Business performance"
-        title="How is the business doing?"
-        intro={
-          <>
-            Selected period against the equal-length period just before it. Deltas are shown on
-            every number — a total on its own says very little.
-          </>
-        }
-      />
+      <SectionHeading index="02" eyebrow="Business performance" title={headline} />
       <h3 id="business-heading" className="sr-only">
         Key figures versus previous period
       </h3>

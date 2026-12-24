@@ -4,20 +4,21 @@
 
 The page follows the manager's morning, in order. Each section is numbered after its question.
 
-1. **Is the network healthy right now?** Section 01 opens with the answer in one sentence:
-   *"25 of 40 stations need attention · 47 open faults (10 critical) · 16 open faults with no
-   technician yet"*. Then comes a worst-first exception list (worst severity, then critical+high
+1. **Is the network healthy right now?** Section 01 leads with a computed headline ("25 stations
+   need attention") and a census line (15 of 40 fully healthy, 40 of 172 chargers faulted, fault
+   state as of 19 Dec). Then comes a worst-first exception list (worst severity, then critical+high
    count, then oldest fault). Each row opens a drawer with the fault codes, ticket status and
    technician (or "unassigned"), and links through to the station. The ten worst are shown;
    the rest are lower severity. That ordering follows exception-first charge-point platforms
    such as EVtivity and Monta: verdict first, worst sites ranked, normal operation kept quiet.
-2. **How is the business doing this week vs last week?** Four tiles (revenue, sessions, energy,
+2. **How is the business doing this week vs last week?** The headline states the revenue delta
+   ("Revenue up 3.4% on last week"). Four tiles (revenue, sessions, energy,
    average revenue per session), each with its change against the equal-length period before it
    and a daily sparkline. Below them a daily trend chart overlays this period (solid) against
    the previous one (dashed), with a metric switch. Default week after cleaning: 4,152 sessions,
    ৳4,882,635, both up ~4% / ~3% on the week before.
 3. **Where and when is demand highest, and where is capacity unused?** A weekday × hour heatmap
-   of session starts (the intro names the busiest cell) sits beside utilisation bars per station
+   of session starts (the headline names the busiest hour and the idle chargers) sits beside utilisation bars per station
    (charging minutes used ÷ charger-minutes available) for the hardest-working and quietest
    stations, plus the chargers that had no sessions at all. Utilisation is time-based because
    the question is about unused time. The rows also show kWh per port per day, the throughput
@@ -49,6 +50,13 @@ The heatmap is the same reasoning applied to charts: the question is *where and 
 alone (a bar chart) or weekday alone loses a dimension; a 7×24 grid of rectangles needs no
 chart library. Averages were avoided where they hide the story. Utilisation is per-station,
 not a network mean.
+
+Headlines state findings, not questions. Each section title is computed from the same selector
+that fills the section (stations needing attention, revenue delta, busiest hour plus idle
+chargers), so size, position and spacing rank the page and the prose stays quiet. The brief
+questions are deliberately not repeated on screen; the mapping from each question to its
+evidence is the list at the top of these notes. Priority also steps down visually: the health
+verdict is the largest type on the page, business smaller, demand smaller again.
 
 ## Data anomalies and how I handled them
 

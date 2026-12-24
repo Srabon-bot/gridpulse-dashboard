@@ -3,7 +3,6 @@ import { BatteryCharging } from "lucide-react";
 import type { IdleCharger, StationUtilisation } from "@/lib/metrics/capacity";
 import type { DemandHeatmap as DemandHeatmapData } from "@/lib/metrics/demand";
 import { WEEKDAYS } from "@/lib/metrics/demand";
-import { formatNumber } from "@/lib/format";
 import { SectionHeading } from "@/components/primitives/SectionHeading";
 import { EmptyState } from "@/components/primitives/EmptyState";
 import { DemandHeatmap } from "./DemandHeatmap";
@@ -75,19 +74,12 @@ export function DemandSection({
       <SectionHeading
         index="03"
         eyebrow="Demand & capacity"
-        title="Where is demand highest — and capacity wasted?"
-        intro={
-          hasDemand && peakText ? (
-            <>
-              Demand concentrates in the{" "}
-              <strong className="font-semibold text-ink">evening peak</strong> — the busiest cell is{" "}
-              <strong className="font-semibold text-ink">
-                {peakText} ({formatNumber(peak!.sessions)} session starts)
-              </strong>
-              . Quiet stations and idle chargers sit on the right.
-            </>
-          ) : undefined
+        title={
+          hasDemand && peakText
+            ? `${peakText} is the busiest hour${idle.length > 0 ? ` · ${idle.length} chargers idle` : ""}`
+            : "No demand in this range"
         }
+        detail="Utilisation is charging minutes ÷ available charger time."
       />
       <h3 id="demand-heading" className="sr-only">
         Demand heatmap and capacity utilisation

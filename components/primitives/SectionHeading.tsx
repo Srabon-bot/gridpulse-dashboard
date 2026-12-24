@@ -1,42 +1,43 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Numbered section header. The overview is organized as the manager's
- * three questions, in order — the numbering encodes that sequence,
- * it is not decoration.
+ * Quiet section heading. Priority is encoded by size and position, not
+ * by announcing the question: the headline states a finding computed
+ * from the data behind the section. The mapping from the brief's three
+ * questions to these sections is documented in NOTES.md.
  */
 export function SectionHeading({
   index,
   eyebrow,
   title,
-  intro,
-  action,
+  detail,
+  emphasis = false,
 }: {
   index: string;
   eyebrow: string;
   title: string;
-  intro?: React.ReactNode;
-  action?: React.ReactNode;
+  detail?: React.ReactNode;
+  /** Q1 gets the dominant headline; later sections step down. */
+  emphasis?: boolean;
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end gap-x-6 gap-y-2">
-      <div className="min-w-0">
-        <p className="flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="grid size-6 shrink-0 place-items-center rounded-md bg-accent-deep font-mono text-[11px] font-bold text-white tnum"
-          >
-            {index}
-          </span>
-          <span className="text-sm font-semibold text-ink-soft">{eyebrow}</span>
-          <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
-        </p>
-        <h2 className="mt-2 font-display text-[26px] leading-tight font-semibold tracking-tight text-ink">
-          {title}
-        </h2>
-        {intro && <div className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-soft">{intro}</div>}
-      </div>
-      {action && <div className="ml-auto">{action}</div>}
+    <div className="mb-5">
+      <p className="flex items-baseline gap-2 text-[13px] font-medium text-ink-faint">
+        <span className="font-mono tnum" aria-hidden="true">
+          {index}
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>{eyebrow}</span>
+      </p>
+      <h2
+        className={cn(
+          "mt-1.5 font-display leading-tight font-semibold tracking-tight text-ink",
+          emphasis ? "text-[32px]" : "text-[24px]",
+        )}
+      >
+        {title}
+      </h2>
+      {detail && <div className="mt-2 text-sm leading-relaxed text-ink-soft">{detail}</div>}
     </div>
   );
 }

@@ -37,48 +37,34 @@ export function HealthSection({
 }) {
   const total = summary.stationsInScope;
   const healthyStations = total - summary.stationsNeedingAttention;
-  const intro =
-    attention.length === 0 ? (
-      <>
-        No station in scope has an open fault. The network is calm — the rest of this page is
-        about performance, not problems.
-      </>
-    ) : (
-      <>
-        <strong className="font-semibold text-ink">
-          {summary.stationsNeedingAttention} of {total} stations
-        </strong>{" "}
-        need attention · {summary.openFaults} open faults ({summary.criticalOpen} critical) ·{" "}
-        {summary.unassignedOpenFaults} open fault{summary.unassignedOpenFaults === 1 ? "" : "s"} with
-        no technician yet. Worst first — send people down this list.
-      </>
-    );
 
   return (
     <section aria-labelledby="health-heading">
       <SectionHeading
         index="01"
         eyebrow="Network health"
-        title="Is the network healthy right now?"
-        intro={intro}
+        emphasis
+        title={
+          attention.length === 0
+            ? "All stations clear"
+            : `${summary.stationsNeedingAttention} stations need attention`
+        }
+        detail={
+          <span className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs tnum" aria-label="Fleet census">
+            <span>
+              <strong className="font-semibold text-ink">{healthyStations}</strong> of {total} stations
+              fully healthy
+            </span>
+            <span>
+              <strong className="font-semibold text-ink">{summary.chargersDown}</strong> of{" "}
+              {chargersInScope} chargers faulted
+            </span>
+            <span>
+              fault state as of <strong className="font-semibold text-ink">{asOfLabel}</strong>
+            </span>
+          </span>
+        }
       />
-
-      <p
-        className="mb-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-ink-soft tnum"
-        aria-label="Fleet census"
-      >
-        <span>
-          <strong className="font-semibold text-ink">{healthyStations}</strong> of {total} stations
-          fully healthy
-        </span>
-        <span>
-          <strong className="font-semibold text-ink">{summary.chargersDown}</strong> of{" "}
-          {chargersInScope} chargers faulted
-        </span>
-        <span>
-          fault state as of <strong className="font-semibold text-ink">{asOfLabel}</strong>
-        </span>
-      </p>
 
       {attention.length === 0 ? (
         <div className="flex items-center gap-4 rounded-2xl border border-line bg-accent-tint/60 px-5 py-5">

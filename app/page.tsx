@@ -68,7 +68,7 @@ export default async function OverviewPage({
   }
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-16">
       <h1 className="sr-only">GridPulse operations overview</h1>
 
       <p className="font-mono text-xs text-ink-faint tnum" aria-live="polite">
