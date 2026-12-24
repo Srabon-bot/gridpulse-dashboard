@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
+/*
+ * GridPulse design tokens.
+ * Warm paper background, deep green ink, one emerald accent.
+ * Status carries icon + label everywhere — never colour alone.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f4ee;
+  --surface: #ffffff;
+  --surface-2: #fbfaf5;
+  --ink: #132019;
+  --ink-soft: #4d5c54;
+  --ink-faint: #85938a;
+  --line: #e3ddcf;
+  --line-strong: #c9c1ac;
+  --accent: #0c7a5c;
+  --accent-bright: #0e9a73;
+  --accent-deep: #07392c;
+  --accent-tint: #e3f0e9;
+  --crit: #c81e1e;
+  --crit-tint: #fbe9e7;
+  --high: #d9540d;
+  --high-tint: #fbeedd;
+  --med: #b45309;
+  --med-tint: #f7efda;
+  --low: #5b6b82;
+  --low-tint: #e9edf2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-tint: var(--accent-tint);
+  --color-crit: var(--crit);
+  --color-crit-tint: var(--crit-tint);
+  --color-high: var(--high);
+  --color-high-tint: var(--high-tint);
+  --color-med: var(--med);
+  --color-med-tint: var(--med-tint);
+  --color-low: var(--low);
+  --color-low-tint: var(--low-tint);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display-src);
+  --font-mono: var(--font-mono-src);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* slim scrollbars inside panels */
+.slim-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 3px;
+}
+
+/* Radix drawer/popover motion */
+@keyframes gp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes gp-slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes gp-pop-in {
+  from { transform: scale(0.97) translateY(2px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
 }

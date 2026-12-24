@@ -78,6 +78,8 @@ export interface DailyComparisonPoint {
   previousSessions: number;
   revenueBdt: number;
   previousRevenueBdt: number;
+  energyKwh: number;
+  previousEnergyKwh: number;
 }
 
 function dailyMap(data: NormalizedData, filters: Filters, from: string, to: string): Map<string, DayPoint> {
@@ -116,6 +118,8 @@ export function dailyComparison(data: NormalizedData, filters: Filters): DailyCo
     previousSessions: previous[i]?.sessions ?? 0,
     revenueBdt: point.revenueBdt,
     previousRevenueBdt: previous[i]?.revenueBdt ?? 0,
+    energyKwh: point.energyKwh,
+    previousEnergyKwh: previous[i]?.energyKwh ?? 0,
   }));
 }
 
