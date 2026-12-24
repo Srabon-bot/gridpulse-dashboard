@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { addDays, inclusiveDays } from "./dates";
+import { addDays, dhakaDayKey, inclusiveDays } from "./dates";
+import type { NormalizedData } from "./data/types";
 
 /**
  * Filter state lives in the URL (`?from&to&area=Banani,Gulshan`) so views
@@ -92,6 +93,20 @@ export function filtersToSearchParams(filters: Filters, bounds: FilterBounds): U
   }
   if (filters.areas.length > 0) params.set("area", filters.areas.join(","));
   return params;
+}
+
+/** Filter bounds derived from the dataset itself (period + area list).
+ *  Days are keyed by session *start* times: using end times would roll
+ *  the last day into 20 Dec (sessions ending after midnight) and shift
+ *  every default window by one day. */
+export function boundsFromData(data: NormalizedData): FilterBounds {
+  const minStartMs = Math.min(data.periodStartMs, ...data.sessions.map((s) => s.startMs));
+  const maxStartMs = data.sessions.reduce((max, s) => Math.max(max, s.startMs), data.periodStartMs);
+  return {
+    minDay: dhakaDayKey(minStartMs),
+    maxDay: dhakaDayKey(maxStartMs),
+    areas: [...new Set(data.stations.map((s) => s.area))].sort(),
+  };
 }
 
 /** Day keys for a preset ending at the dataset's last day. */
