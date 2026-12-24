@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Assessment brief (not part of the submission)
+ASR_Tech_Frontend_Assessment.pdf
