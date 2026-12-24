@@ -39,10 +39,11 @@ export function HealthSection({
   const healthyStations = total - summary.stationsNeedingAttention;
 
   return (
-    <section aria-labelledby="health-heading">
+    <section id="health" aria-labelledby="health-heading" className="scroll-mt-32">
       <SectionHeading
         index="01"
         eyebrow="Network health"
+        question="Is the network healthy right now? Which stations need attention, and how urgently?"
         emphasis
         title={
           attention.length === 0

@@ -65,8 +65,13 @@ export function BusinessSection({
       : `Revenue ${revenueDelta >= 0 ? "up" : "down"} ${Math.abs(revenueDelta * 100).toFixed(1)}% on last week`;
 
   return (
-    <section aria-labelledby="business-heading">
-      <SectionHeading index="02" eyebrow="Business performance" title={headline} />
+    <section id="business" aria-labelledby="business-heading" className="scroll-mt-32">
+      <SectionHeading
+        index="02"
+        eyebrow="Business performance"
+        title={headline}
+        question="How is the business performing this week compared with last week?"
+      />
       <h3 id="business-heading" className="sr-only">
         Key figures versus previous period
       </h3>

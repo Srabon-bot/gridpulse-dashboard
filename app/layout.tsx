@@ -44,7 +44,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </span>
               </span>
             </Link>
-            <div className="ml-auto hidden text-right md:block">
+            <nav
+              aria-label="Sections"
+              className="ml-auto hidden items-center gap-5 text-sm font-medium text-ink-soft md:flex"
+            >
+              <Link href="/#health" className="hover:text-accent">
+                Health
+              </Link>
+              <Link href="/#business" className="hover:text-accent">
+                Business
+              </Link>
+              <Link href="/#demand" className="hover:text-accent">
+                Demand
+              </Link>
+            </nav>
+            <div className="hidden text-right md:block">
               <p className="font-mono text-xs text-ink-soft tnum">
                 {formatDayKey(bounds.minDay)} – {formatDayKey(bounds.maxDay)}
               </p>
@@ -66,6 +80,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-4 text-xs text-ink-faint sm:px-6 lg:px-8">
             <span className="font-medium text-ink-soft">GridPulse (fictional)</span>
             <span>Built for the ASR Tech frontend assessment.</span>
+            <a
+              href="https://github.com/Srabon-bot/gridpulse-dashboard/blob/main/NOTES.md"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-accent hover:underline"
+            >
+              How this page maps to the brief
+            </a>
             <span className="ml-auto font-mono tnum">Export: 20 Nov – 19 Dec 2026 · times Asia/Dhaka (UTC+6)</span>
           </div>
         </footer>

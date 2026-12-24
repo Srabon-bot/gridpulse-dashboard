@@ -70,10 +70,11 @@ export function DemandSection({
     : null;
 
   return (
-    <section aria-labelledby="demand-heading">
+    <section id="demand" aria-labelledby="demand-heading" className="scroll-mt-32">
       <SectionHeading
         index="03"
         eyebrow="Demand & capacity"
+        question="Where and when is demand highest, and where is capacity going unused?"
         title={
           hasDemand && peakText
             ? `${peakText} is the busiest hour${idle.length > 0 ? ` · ${idle.length} chargers idle` : ""}`
